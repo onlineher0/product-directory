@@ -1,0 +1,17 @@
+{
+  "name": "product-directory",
+  "owner": {
+    "name": "Mersudin Forbes",
+    "url": "https://product-directory-khaki.vercel.app"
+  },
+  "metadata": {
+    "description": "Search a product directory of UK retailers by recipient, occasion, interest, price and category, returned as compact schema.org product records."
+  },
+  "plugins": [
+    {
+      "name": "product-directory",
+      "source": "./",
+      "description": "Search a product directory of UK retailers by recipient, occasion, interest, price and category, returned as compact schema.org product records."
+    }
+  ]
+}

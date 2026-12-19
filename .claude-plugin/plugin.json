@@ -1,0 +1,27 @@
+{
+  "name": "product-directory",
+  "displayName": "Product Directory",
+  "version": "0.2.0",
+  "description": "Search a product directory of UK retailers by recipient, occasion, interest, price and category, returned as compact schema.org product records.",
+  "author": {
+    "name": "Mersudin Forbes",
+    "url": "https://product-directory-khaki.vercel.app"
+  },
+  "homepage": "https://product-directory-khaki.vercel.app",
+  "privacyPolicyUrl": "https://product-directory-khaki.vercel.app/privacy",
+  "license": "LicenseRef-Proprietary",
+  "keywords": [
+    "products",
+    "gifts",
+    "shopping",
+    "schema.org",
+    "agents"
+  ],
+  "icon": "./.claude-plugin/icon.svg",
+  "mcpServers": {
+    "product-directory": {
+      "type": "http",
+      "url": "https://product-directory-khaki.vercel.app/mcp"
+    }
+  }
+}
