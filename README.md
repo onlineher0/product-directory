@@ -1,12 +1,12 @@
 # Product Directory
 
-A product directory of UK retailers for Claude and other AI agents. Search the live catalogue by words, recipient, occasion, interests and price, browse ready-made lists by category (built from a sample of the catalogue, not all of it), and fetch single products. Every record is a compact schema.org Product with price, retailer and a buy link.
+A product directory of UK retailers for Claude and other AI agents. Search the live catalogue by words, recipient, occasion, interests and price, browse ready-made lists, and fetch single products. Every record is a compact schema.org Product with price, retailer and a buy link.
 
 ## What it does
 
 1. Ask Claude for products, for example "coffee gifts under £30".
 2. Claude searches the Product Directory catalogue of UK retailers and shows real products with prices, retailers and links.
-3. Ask follow-ups to narrow down, see details or compare products side by side.
+3. Ask follow-ups to narrow down or see a product's details.
 
 Works in Claude, Claude Code and Cowork. No account or setup needed.
 
@@ -22,6 +22,12 @@ In Claude Code:
 ## What this plugin contains
 
 - A connection to the hosted Product Directory service at https://product-directory-khaki.vercel.app/mcp. Nothing runs on your computer.
+
+## Lists and how current they are
+
+- **Recipient, occasion and interest lists** are live searches of the catalogue, ordered by fit to the list: 24 products a page, up to 3 pages. They have no fixed product count, and each result shows when it was checked.
+- **Budget and retailer-category lists** are a snapshot of the live catalogue, taken when the service was last deployed, with product counts. Prices and stock may have changed since; each result shows the snapshot date.
+- **Static files for agents** at https://product-directory-khaki.vercel.app/agent/index.json (and the sitemap) are the same deploy-time snapshot: up to about 48 products for each recipient, occasion or interest, not the whole catalogue.
 
 ## Affiliate links disclosure
 
