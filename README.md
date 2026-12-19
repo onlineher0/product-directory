@@ -25,8 +25,9 @@ In Claude Code:
 
 ## Lists and how current they are
 
-- **Recipient, occasion and interest lists** are live searches of the catalogue, ordered by fit to the list: 24 products a page, up to 3 pages. They have no fixed product count, and each result shows when it was checked.
+- **Recipient, occasion and interest lists** are live searches of the catalogue, ordered by fit to the list: 24 products a page, up to 3 pages. They have no fixed product count, and each answer shows when the search ran (`searchedAt`).
 - **Budget and retailer-category lists** are a snapshot of the live catalogue, taken when the service was last deployed, with product counts. Prices and stock may have changed since; each result shows the snapshot date.
+- **Prices** come from retailers' product feeds and may be out of date. Each product shows when its feed price was last read (`feedUpdatedAt`) where that is known. Check the price on the retailer's site.
 - **Static files for agents** at https://product-directory-khaki.vercel.app/agent/index.json (and the sitemap) are the same deploy-time snapshot: up to about 48 products for each recipient, occasion or interest, not the whole catalogue.
 
 ## Affiliate links disclosure
