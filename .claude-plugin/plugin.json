@@ -21,6 +21,7 @@
     "agents"
   ],
   "icon": "./.claude-plugin/icon.svg",
+  "skills": "./skills/",
   "mcpServers": {
     "product-directory": {
       "type": "http",

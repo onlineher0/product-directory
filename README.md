@@ -21,6 +21,7 @@ In Claude Code:
 
 ## What this plugin contains
 
+- `skills/product-directory/SKILL.md`: instructions telling Claude when to use the tools and how to present results.
 - A connection to the hosted Product Directory service at https://product-directory-khaki.vercel.app/mcp. Nothing runs on your computer.
 
 ## Lists and how current they are
@@ -29,6 +30,14 @@ In Claude Code:
 - **Budget and retailer-category lists** are a dated snapshot of the catalogue, taken when the service was last deployed, with product counts. Prices and stock may have changed since; each result shows the snapshot date.
 - **Prices** come from retailers' product feeds and may be out of date. Each product shows when its feed price was last read (`feedUpdatedAt`) where that is known. Check the price on the retailer's site.
 - **Static files for agents** at https://product-directory-khaki.vercel.app/agent/index.json (and the sitemap) are the same deploy-time snapshot: up to about 48 products for each recipient, occasion or interest, not the whole catalogue.
+
+## Agent JSON endpoints (full catalogue)
+
+- **Index:** https://product-directory-khaki.vercel.app/agent/catalogue/index.json lists every full-catalogue list with its product count, page count and first-page URL, and says how many source products were left out and why.
+- **Pages:** `/agent/catalogue/<group>/<slug>/<page>.json`, where group is `categories` (the catalogue's own categories), `shops` (products with no category, one list per shop), `budgets` (GBP price bands) or `audiences` (for-her, for-him, for-kids, where the product data says so). Each page is a schema.org ItemList of up to 3,500 products in the same format as the other list files.
+- **Paging:** each page has `total`, `page`, `pages`, `next` and `prev`. Follow `next` until it is null. Products are in catalogue id order, so a page holds the same products until the next nightly export.
+- **Freshness:** the pages come from a nightly export of the catalogue (`exportGeneratedAt`). If the export is more than 36 hours old, `freshness` starts with STALE. Prices come from retailers' feeds (`feedUpdatedAt`) and may be out of date.
+- **In the MCP server:** `list_categories` gives each list's `url`; `get_list` returns a small slice (50 by default, up to 100) of the same JSON page, with `next` as both tool arguments and a page URL.
 
 ## Affiliate links disclosure
 
