@@ -1,6 +1,6 @@
 # Product Directory
 
-A product directory of UK retailers for Claude and other AI agents. Search by words, recipient, occasion, interests and price, browse ranked lists by category, and fetch single products. Every record is a compact schema.org Product with price, retailer and a buy link.
+A product directory of UK retailers for Claude and other AI agents. Search the live catalogue by words, recipient, occasion, interests and price, browse ready-made lists by category (built from a sample of the catalogue, not all of it), and fetch single products. Every record is a compact schema.org Product with price, retailer and a buy link.
 
 ## What it does
 

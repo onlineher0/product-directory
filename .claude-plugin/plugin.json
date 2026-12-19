@@ -10,7 +10,8 @@
   "homepage": "https://product-directory-khaki.vercel.app",
   "privacyPolicyUrl": "https://product-directory-khaki.vercel.app/privacy",
   "repository": "https://github.com/onlineher0/product-directory",
-  "bugs": "https://github.com/onlineher0/product-directory/issues",
+  "documentationUrl": "https://github.com/onlineher0/product-directory#readme",
+  "supportUrl": "https://github.com/onlineher0/product-directory/issues",
   "license": "LicenseRef-Proprietary",
   "keywords": [
     "products",
