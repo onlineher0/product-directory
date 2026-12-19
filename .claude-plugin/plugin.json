@@ -2,13 +2,15 @@
   "name": "product-directory",
   "displayName": "Product Directory",
   "version": "0.2.0",
-  "description": "Search a product directory of UK retailers by recipient, occasion, interest, price and category, returned as compact schema.org product records.",
+  "description": "Search a product directory of UK retailers by recipient, occasion, interest, price and category, returned as compact schema.org product records. We earn a commission on some links.",
   "author": {
     "name": "Mersudin Forbes",
     "url": "https://product-directory-khaki.vercel.app"
   },
   "homepage": "https://product-directory-khaki.vercel.app",
   "privacyPolicyUrl": "https://product-directory-khaki.vercel.app/privacy",
+  "repository": "https://github.com/onlineher0/product-directory",
+  "bugs": "https://github.com/onlineher0/product-directory/issues",
   "license": "LicenseRef-Proprietary",
   "keywords": [
     "products",
