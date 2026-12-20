@@ -12,17 +12,12 @@ Works in Claude, Claude Code and Cowork. No account or setup needed.
 
 ## Install
 
-In Claude Code:
-
-```
-/plugin marketplace add onlineher0/product-directory
-/plugin install product-directory@product-directory
-```
+In Claude Code, add this repository as a plugin marketplace, then install the product-directory plugin from it. In Claude and Cowork, add it from the plugin directory.
 
 ## What this plugin contains
 
 - A skill, product-directory, that tells Claude when to use the tools and how to present results.
-- A connection to the hosted Product Directory service at https://product-directory-khaki.vercel.app/mcp. Nothing runs on your computer.
+- A connection to the hosted Product Directory MCP server. Its address is in the plugin's MCP settings. Nothing runs on your computer.
 
 ## Lists and how current they are
 
@@ -53,16 +48,13 @@ Product links are affiliate links through Awin. We earn a commission on some lin
 
 ## Tools
 
-`search_products`, `list_categories`, `get_list` and `get_product`. Data only, no interface.
+search_products, list_categories, get_list and get_product. Data only, no interface.
 
 ## Support
 
-- Report a problem or ask a question: https://github.com/onlineher0/product-directory/issues
+- To report a problem or ask a question, see the Issues page of this repository.
 
-## Links
+## More information
 
-- Documentation: https://github.com/onlineher0/product-directory#readme
-- Source repository: https://github.com/onlineher0/product-directory
-- Website: https://product-directory-khaki.vercel.app
-- Connector: https://product-directory-khaki.vercel.app/mcp
-- Privacy policy: https://product-directory-khaki.vercel.app/privacy
+- This README is the documentation, and this repository holds the source.
+- The Product Directory website has the privacy policy, on its privacy page. The website and MCP server addresses are in the plugin's settings.

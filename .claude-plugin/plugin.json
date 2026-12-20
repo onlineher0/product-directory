@@ -1,7 +1,7 @@
 {
   "name": "product-directory",
   "displayName": "Product Directory",
-  "version": "0.2.1",
+  "version": "0.2.0",
   "description": "Search a product directory of UK retailers by recipient, occasion, interest, price and category, returned as compact schema.org product records. We earn a commission on some links.",
   "author": {
     "name": "Mersudin Forbes",
@@ -21,7 +21,6 @@
     "agents"
   ],
   "icon": "./.claude-plugin/icon.svg",
-  "skills": "./skills/",
   "mcpServers": {
     "product-directory": {
       "type": "http",
