@@ -16,7 +16,6 @@ In Claude Code, add this repository as a plugin marketplace, then install the pr
 
 ## What this plugin contains
 
-- A skill, product-directory, that tells Claude when to use the tools and how to present results.
 - A connection to the hosted Product Directory MCP server. Its address is in the plugin's MCP settings. Nothing runs on your computer.
 
 ## Lists and how current they are
