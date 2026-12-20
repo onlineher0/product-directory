@@ -1,12 +1,12 @@
 # Product Directory
 
-A product directory of UK retailers for Claude and other AI agents. Search the live catalogue by words, recipient, occasion, interests and price, browse ready-made lists, and fetch single products. Every record is a compact schema.org Product with price, retailer and a buy link.
+A product directory of UK retailers for Claude and other AI agents. Search the live catalogue by words, recipient, occasion, interests and price, browse ready-made lists by category (built from a sample of the catalogue, not all of it), and fetch single products. Every record is a compact schema.org Product with price, retailer and a buy link.
 
 ## What it does
 
 1. Ask Claude for products, for example "coffee gifts under £30".
 2. Claude searches the Product Directory catalogue of UK retailers and shows real products with prices, retailers and links.
-3. Ask follow-ups to narrow down or see a product's details.
+3. Ask follow-ups to narrow down, see details or compare products side by side.
 
 Works in Claude, Claude Code and Cowork. No account or setup needed.
 
@@ -21,23 +21,21 @@ In Claude Code:
 
 ## What this plugin contains
 
-- `skills/product-directory/SKILL.md`: instructions telling Claude when to use the tools and how to present results.
+- A skill, product-directory, that tells Claude when to use the tools and how to present results.
 - A connection to the hosted Product Directory service at https://product-directory-khaki.vercel.app/mcp. Nothing runs on your computer.
 
 ## Lists and how current they are
 
-- **Recipient, occasion and interest lists** are live searches of the catalogue, ordered by fit to the list: 24 products a page, up to 3 pages. They have no fixed product count, and each answer shows when the search ran (`searchedAt`).
-- **Budget and retailer-category lists** are a dated snapshot of the catalogue, taken when the service was last deployed, with product counts. Prices and stock may have changed since; each result shows the snapshot date.
-- **Prices** come from retailers' product feeds and may be out of date. Each product shows when its feed price was last read (`feedUpdatedAt`) where that is known. Check the price on the retailer's site.
-- **Static files for agents** at https://product-directory-khaki.vercel.app/agent/index.json (and the sitemap) are the same deploy-time snapshot: up to about 48 products for each recipient, occasion or interest, not the whole catalogue.
+- **Recipient, occasion and interest lists** are live searches of the catalogue, ordered by fit to the list: 24 products a page, up to 3 pages. Each answer shows when the search ran.
+- **Category, shop, budget and audience lists** cover the full catalogue and come from a nightly export. Each list is split into pages of up to 3,500 products, and each answer shows when the export was made.
+- **Prices** come from retailers' product feeds and may be out of date. Check the price on the retailer's site.
 
-## Agent JSON endpoints (full catalogue)
+## Full-catalogue lists for agents
 
-- **Index:** https://product-directory-khaki.vercel.app/agent/catalogue/index.json lists every full-catalogue list with its product count, page count and first-page URL, and says how many source products were left out and why.
-- **Pages:** `/agent/catalogue/<group>/<slug>/<page>.json`, where group is `categories` (the catalogue's own categories), `shops` (products with no category, one list per shop), `budgets` (GBP price bands) or `audiences` (for-her, for-him, for-kids, for-baby and for-pets where the product has that label, and for-anyone for every other product; each product lists its labels and how they were set). Each page is a schema.org ItemList of up to 3,500 products in the same format as the other list files.
-- **Paging:** each page has `total`, `page`, `pages`, `next` and `prev`. Follow `next` until it is null. Products are in catalogue id order, so a page holds the same products until the next nightly export.
-- **Freshness:** the pages come from a nightly export of the catalogue (`exportGeneratedAt`). If the export is more than 36 hours old, `freshness` starts with STALE. Prices come from retailers' feeds (`feedUpdatedAt`) and may be out of date.
-- **In the MCP server:** `list_categories` gives each list's `url`; `get_list` returns a small slice (50 by default, up to 100) of the same JSON page, with `next` as both tool arguments and a page URL.
+- The list_categories tool returns every list with its product count, page count and the address of its first page.
+- The get_list tool returns a slice of a list (50 products by default, up to 100) and says how to get the next slice.
+- The audience lists are for her, for him, for kids, for baby, for pets and for anyone. Each product shows its labels and how they were set.
+- Products without a price, without a usable image, or with adult content are left out. Each list says how many were left out and why.
 
 ## Affiliate links disclosure
 

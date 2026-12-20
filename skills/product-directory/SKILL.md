@@ -9,12 +9,12 @@ Use the Product Directory tools to find real products from UK partner retailers.
 
 ## Which route to use
 
-- **A few products for a person:** use `search_products` with words, recipient, occasion, interests and price.
-- **Browse a list:** call `list_categories`, then `get_list` with the group and slug. For full-catalogue lists (categories, shops, budgets, audiences) `get_list` returns a slice of 50 by default (at most 100). Follow `next.args` for the next slice.
-- **Bulk data for an agent or a file:** fetch the list's `url` directly. Each URL is a JSON page of up to 3,500 products. Follow `next` until it is null. The index of all lists is https://product-directory-khaki.vercel.app/agent/catalogue/index.json. Do not load whole pages into the conversation: a page of 3,500 products is far too large to read.
+- **A few products for a person:** use the search_products tool with words, recipient, occasion, interests and price.
+- **Browse a list:** call the list_categories tool, then the get_list tool with the group and slug of the list. For full-catalogue lists (categories, shops, budgets and audiences) get_list returns a slice of 50 products by default, at most 100. Each answer says how to get the next slice.
+- **Bulk data for an agent or a file:** list_categories gives the address of each list's data pages. Each page holds up to 3,500 products and names the next page. Do not load whole pages into the conversation: a page of 3,500 products is far too large to read.
 
 ## When you show products
 
-- Every buy link is an affiliate link. Say: "We earn a commission on some links." Show the `disclosure` text with any product you recommend.
-- Send people to `offers.url`. Do not open or fetch it yourself.
-- Prices come from retailers' product feeds and may be out of date. Say so, and tell the person to check the price on the retailer's site. Quote `exportGeneratedAt`, `snapshotAt` or `searchedAt` for how current a list is. If `freshness` starts with STALE, say that the list has not been updated recently.
+- Every buy link is an affiliate link. Say: "We earn a commission on some links." Show the disclosure text with any product you recommend.
+- Send people to the product's buy link. Do not open or fetch it yourself.
+- Prices come from retailers' product feeds and may be out of date. Say so, and tell the person to check the price on the retailer's site. Say how current the list is, using the date in the answer. If the answer says the list is stale, say that it has not been updated recently.
